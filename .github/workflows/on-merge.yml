@@ -45,7 +45,7 @@ jobs:
   integration-tests-standalone:
     name: Integration Tests (Standalone)
     needs: build
-    runs-on: self-hosted
+    runs-on: [self-hosted, default]
     timeout-minutes: 45
     steps:
       - uses: jahia/jahia-modules-action/helper@v2
