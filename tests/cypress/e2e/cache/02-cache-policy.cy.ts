@@ -1,5 +1,4 @@
-import {addNode, createSite, deleteSite, publishAndWaitJobEnding} from '@jahia/cypress';
-import {addSimplePage} from '../../utils/Utils';
+import {addMinimalPage, addNode, createSite, deleteSite, publishAndWaitJobEnding} from '@jahia/cypress';
 
 describe('Render Chain Client Cache Policy tests', () => {
     const targetSiteKey = 'cacheTestSite';
@@ -28,7 +27,7 @@ describe('Render Chain Client Cache Policy tests', () => {
     //  - a public strategy (when accessed as guest)
     it('should find x-jahia-client-cache-policy header according to render client policy test case 1', () => {
         cy.login();
-        addSimplePage(`/sites/${targetSiteKey}/home`, 'testCase1', 'Test case 1', 'en', 'simple').then(() => {
+        addMinimalPage({parentPathOrId: `/sites/${targetSiteKey}/home`, name: 'testCase1', title: 'Test case 1', template: 'simple'}).then(() => {
             publishAndWaitJobEnding(`/sites/${targetSiteKey}/home`);
             cy.log('The page should contains client cache strategy for testCase1');
             cy.request({
@@ -70,7 +69,7 @@ describe('Render Chain Client Cache Policy tests', () => {
     //  - a public strategy (when accessed as guest)
     it('should find x-jahia-client-cache-policy header according to render client policy test case 2', () => {
         cy.login();
-        addSimplePage(`/sites/${targetSiteKey}/home`, 'testCase2', 'Test case 2', 'en', 'user-info').then(() => {
+        addMinimalPage({parentPathOrId: `/sites/${targetSiteKey}/home`, name: 'testCase2', title: 'Test case 2', template: 'user-info'}).then(() => {
             publishAndWaitJobEnding(`/sites/${targetSiteKey}/home`);
             cy.log('The page should contains client cache strategy for testCase2');
             cy.request({
@@ -102,7 +101,7 @@ describe('Render Chain Client Cache Policy tests', () => {
     //  - a public strategy (when accessed as guest)
     it('should find x-jahia-client-cache-policy header according to render client policy test case 3', () => {
         cy.login();
-        addSimplePage(`/sites/${targetSiteKey}/home`, 'testCase3', 'Test case 3', 'en', 'simple').then(() => {
+        addMinimalPage({parentPathOrId: `/sites/${targetSiteKey}/home`, name: 'testCase3', title: 'Test case 3', template: 'simple'}).then(() => {
             addNode({parentPathOrId: `/sites/${targetSiteKey}/home/testCase3`,
                 primaryNodeType: 'jnt:contentList',
                 name: 'pagecontent'
@@ -147,7 +146,7 @@ describe('Render Chain Client Cache Policy tests', () => {
     //  - a private strategy (when accessed as guest)
     it('should find x-jahia-client-cache-policy header according to render client policy test case 4', () => {
         cy.login();
-        addSimplePage(`/sites/${targetSiteKey}/home`, 'testCase4', 'Test case 4', 'en', 'simple').then(() => {
+        addMinimalPage({parentPathOrId: `/sites/${targetSiteKey}/home`, name: 'testCase4', title: 'Test case 4', template: 'simple'}).then(() => {
             addNode({parentPathOrId: `/sites/${targetSiteKey}/home/testCase4`,
                 primaryNodeType: 'jnt:contentList',
                 name: 'pagecontent'
@@ -192,7 +191,7 @@ describe('Render Chain Client Cache Policy tests', () => {
     //  - a private strategy (when accessed as guest)
     it('should find x-jahia-client-cache-policy header according to render client policy test case 5', () => {
         cy.login();
-        addSimplePage(`/sites/${targetSiteKey}/home`, 'testCase5', 'Test case 5', 'en', 'simple').then(() => {
+        addMinimalPage({parentPathOrId: `/sites/${targetSiteKey}/home`, name: 'testCase5', title: 'Test case 5', template: 'simple'}).then(() => {
             addNode({parentPathOrId: `/sites/${targetSiteKey}/home/testCase5`,
                 primaryNodeType: 'jnt:contentList',
                 name: 'pagecontent'
@@ -237,7 +236,7 @@ describe('Render Chain Client Cache Policy tests', () => {
     //  - a custom strategy (when accessed as guest)
     it('should find x-jahia-client-cache-policy header according to render client policy test case 6', () => {
         cy.login();
-        addSimplePage(`/sites/${targetSiteKey}/home`, 'testCase6', 'Test case 6', 'en', 'simple').then(() => {
+        addMinimalPage({parentPathOrId: `/sites/${targetSiteKey}/home`, name: 'testCase6', title: 'Test case 6', template: 'simple'}).then(() => {
             addNode({parentPathOrId: `/sites/${targetSiteKey}/home/testCase6`,
                 primaryNodeType: 'jnt:contentList',
                 name: 'pagecontent'
