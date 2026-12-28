@@ -1,5 +1,4 @@
-import {addNode, createSite, deleteSite, getJahiaVersion, publishAndWaitJobEnding, uploadFile} from '@jahia/cypress';
-import {addSimplePage} from '../../utils/Utils';
+import {addMinimalPage, addNode, createSite, deleteSite, getJahiaVersion, publishAndWaitJobEnding, uploadFile} from '@jahia/cypress';
 import {compare} from 'compare-versions';
 
 describe('Cache Control header tests', () => {
@@ -29,7 +28,7 @@ describe('Cache Control header tests', () => {
     //  - a public cache-control (when accessed as guest)
     it('TestCase 1: In basic rendered page, should find private cache-control when root (live and edit) and public when guest ', () => {
         cy.login();
-        addSimplePage(`/sites/${targetSiteKey}/home`, 'page1', 'Page test case 1', 'en', 'simple').then(() => {
+        addMinimalPage({parentPathOrId: `/sites/${targetSiteKey}/home`, name: 'page1', title: 'Page test case 1', template: 'simple'}).then(() => {
             publishAndWaitJobEnding(`/sites/${targetSiteKey}/home`);
         });
         cy.log('The page should contains Cache-Control header for private content when accessed logged in');
@@ -83,7 +82,7 @@ describe('Cache Control header tests', () => {
     // Test case 2 : Verify that a rendered page with a private article is flagged with a private strategy when accessed as guest
     it('TestCase2: in rendered page  with private content, should find private cache-control when guest', () => {
         cy.login();
-        addSimplePage(`/sites/${targetSiteKey}/home`, 'page2', 'Page test case 2', 'en', 'simple').then(() => {
+        addMinimalPage({parentPathOrId: `/sites/${targetSiteKey}/home`, name: 'page2', title: 'Page test case 2', template: 'simple'}).then(() => {
             addNode({parentPathOrId: `/sites/${targetSiteKey}/home/page2`,
                 primaryNodeType: 'jnt:contentList',
                 name: 'pagecontent'
@@ -120,7 +119,7 @@ describe('Cache Control header tests', () => {
     // Test case 3 : Verify that a rendered page with an article authored (use of cache.expiration=42) is flagged with a custom strategy when accessed as guest
     it('TestCase 3: in rendered page with custom cache.expiration=42, should find public cache-control with s-maxage=42', () => {
         cy.login();
-        addSimplePage(`/sites/${targetSiteKey}/home`, 'page3', 'Page test case 3', 'en', 'simple').then(() => {
+        addMinimalPage({parentPathOrId: `/sites/${targetSiteKey}/home`, name: 'page3', title: 'Page test case 3', template: 'simple'}).then(() => {
             addNode({parentPathOrId: `/sites/${targetSiteKey}/home/page3`,
                 primaryNodeType: 'jnt:contentList',
                 name: 'pagecontent'
@@ -203,7 +202,7 @@ describe('Cache Control header tests', () => {
     //   ->  use a page that contains resources, parse injected css or js and access the resource directly to check header
     it('TestCase6: for generated-resources, should find immutable cache-control', () => {
         cy.login();
-        addSimplePage(`/sites/${targetSiteKey}/home`, 'page6', 'Page test case 6', 'en', 'simple').then(() => {
+        addMinimalPage({parentPathOrId: `/sites/${targetSiteKey}/home`, name: 'page6', title: 'Page test case 6', template: 'simple'}).then(() => {
             addNode({parentPathOrId: `/sites/${targetSiteKey}/home/page6`,
                 primaryNodeType: 'jnt:contentList',
                 name: 'pagecontent'
